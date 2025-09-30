@@ -1,0 +1,44 @@
+[package]
+name = "weather-api"
+version = "0.2.0"
+edition = "2021"
+authors = ["Your Name <you@example.com>"]
+description = "A simple Rust weather API with caching, rate limiting, and API key auth"
+license = "MIT"
+repository = "https://github.com/yourusername/weather-api"
+
+[dependencies]
+# Core web framework
+actix-web = "4.5"
+
+# Async runtime
+tokio = { version = "1.36", features = ["full"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+
+# HTTP client
+reqwest = { version = "0.11", features = ["json"] }
+
+# Environment variables
+dotenv = "0.15"
+
+# Error handling
+thiserror = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Rate limiting
+governor = "0.6"
+actix-governor = "0.5"
+
+# API Key auth
+actix-web-httpauth = "0.8"
+
+# In-memory cache utilities
+lazy_static = "1.4"
+
+[dev-dependencies]
+actix-rt = "2.9"
